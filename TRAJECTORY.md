@@ -23,12 +23,14 @@ Between October 26 and December 12, 2026, a single structural theme produced a p
 Drawing directly from Zhou (`arXiv:2611.38525v3`, Section 8, Dec 7, 2026) and Hexagon (`2612.00226v4`, Dec 11, 2026), the highest-leverage open targets are **structural**, not merely small-graph case studies:
 
 ### Tier 1 — Immediate High-Profile Pure-Math Targets (Wave 2)
-1. **Icosahedron ($n=12$, 30 edges, $\mathrm{MaxCut}=20$, $L_3 = 81/4$, Zhou metric $U_{\mathrm{CP}}^\Delta = 21$):**
-   Our Aut-invariant $\mathrm{CAT}(0)$ probe shows Berg–Nikolaev + Ptolemy drops the symmetric optimum to $\approx 19.48 < 20.25 = 81/4$, breaking icosahedral symmetry cleanly toward the 3-block $(9,9,9)$ optimum. Closing the Icosahedron unconditionally to $81/4$ in Lean 4 would yield the first Platonic solid with a strict super-MaxCut exact rank certified by 4-point $\mathrm{CAT}(0)$ geometry.
+1. **Icosahedron ($n=12$, 30 edges, $\mathrm{MaxCut}=20$, $L_3 = 81/4$, Zhou metric $U_{\mathrm{CP}}^\Delta = 21$ — Wave 2A Breakthrough!):**
+   - **Proved in Lean 4.35.0 (Family 004, `IcosahedronCAT0.lean`):** $U_{\mathrm{CAT}}(\text{Icosa}) \le 2097/100 = 20.97 < 21$ unconditionally without symmetry assumptions, strictly separating $\mathrm{CAT}(0)$ from Zhou's triangle-copositive bound!
+   - **Local rigidity proved (`experiments/icosahedron/tangent.py`):** No $\mathrm{CAT}(0)$-copositive metric within $\ell_\infty$-distance $1/1220$ of any optimal 3-block $(9,9,9)$ table beats $81/4$, and 100+ numerical searches found no strict witness. Closing the global gap $[20.25, 20.97]$ down to $81/4$ remains the next global-certificate push.
 2. **Zhou Problem 8.2 (Does $L_3(W) = \Gamma_{\mathbb{F}}(W)$ always hold, or can a $k \ge 4$ compatible spectral point beat all 3-block flattenings?):**
    Wang et al. (§9.2) already separated Ptolemy+copositivity from $L_3$ on 6 points ($672921/3692 > 729/4$). The central open question of graph-tensor complexity is whether a *genuine* spectral point realizes such a separation—or whether a structural collapse theorem forces $\Gamma_{\mathbb{F}}(W) = L_3(W)$ universally.
-3. **Zhou Problem 8.3 & Hexagon's Open Strassen 3-Tensor Disk ($4/5 < a^2 + b^2 \le 1$):**
-   Sharpening the universal 3-tensor asymptotic rank exponent $\sigma_3(\mathbb{F}) \in [2/\sqrt{3},\; 10161/8503]$ (an extremal geometric-median problem in $\mathrm{CAT}(0)$ spectral space) and pushing the Strassen survival disk for concise $(D, D^a, D^b)$ tensors strictly past $a^2 + b^2 \le 4/5$.
+3. **Zhou Problem 8.3 & Hexagon's Open Strassen 3-Tensor Disk ($4/5 < a^2 + b^2 \le 1$ — Wave 2B Exact Barrier):**
+   - **Wave 2B established an exact geometric barrier:** For any Euclidean triangle with perimeter $S = a+b+c$, the Fermat–Weber value satisfies $\mathrm{FW} \le S/\sqrt{3}$ (equality iff equilateral), capping all flat spectral configurations at $2/\sqrt{3} \approx 1.15470$. By Reshetnyak majorization, every $\mathrm{CAT}(0)$ spectral point has capacity $\le S/\sqrt{3}$, which already beats $10161/8503 \approx 1.19499$ whenever $S < 2.0698$.
+   - **Structural implication:** The entire open window $[1.15470, 1.19499]$ is decided strictly on $2.0698 < S \le 9/4$ and strictly *off* the Euclidean face — by curvature that the 3-point distance matrix alone cannot see. Moving either bound requires genuinely non-flat spectral lower-bound constructions or multi-point curvature constraints beyond the 3-point distance matrix.
 4. **Zhou Problem 8.1 (Spectral SPN Conjecture for $k \ge 8$) & Problem 8.4 (Circuit Exponents $\gamma_k(\mathbb{F})$ & Clique-Coefficient Tensors):**
    The direct bridge from asymptotic spectral tensor geometry to superlinear Boolean circuit lower bounds.
 

@@ -36,6 +36,13 @@ Every theorem in `lean/` satisfies:
 - **Exact Integer Certificates ($C_7, C_9, C_{11}, C_{13}, C_{15}$):** [`experiments/odd_cycles/`](experiments/odd_cycles/)
 - **Scholarly attribution (no priority claim for odd-cycle rank):** The exact odd-cycle asymptotic rank exponent $m - 1 + \frac{1}{4(m-2)}$ for all odd $m \ge 3$ was proved by Wang, Cao, Li, and Gao (arXiv:2611.37796v1, Nov 27, 2026, Corollary 17). Family 003 provides an independent, self-contained quadratic Ptolemy + triangle certificate family using one edge-supported mass vector per cycle edge ($C_7: 121/20$, $C_9: 225/28$, $C_{11}: 361/36$, $C_{13}: 529/44$, $C_{15}: 729/52$).
 
+### 004. Icosahedron CAT(0)-Copositive Separation ($2097/100 < 21$) and Local Rigidity Around $L_3 = 81/4$
+- **Lean 4:** [`lean/MathFrontier/IcosahedronCAT0.lean`](lean/MathFrontier/IcosahedronCAT0.lean) (`Icosa.upper`, `Icosa.icosahedron`, `Icosa.bound`, verified, 0 `sorry`, 0 `native_decide`, standard axioms only)
+- **Exact Enumeration & Local Rigidity Certificates:** [`experiments/icosahedron/`](experiments/icosahedron/)
+- **Main Results:**
+  - **Strict CAT(0) separation (`Icosa.upper`):** Over any linearly ordered commutative ring, every symmetric zero-diagonal 12-point table satisfying triangle, Ptolemy, and Zhou copositivity ($J - 2d \in \mathcal{COP}_{12}$) obeys $\sum_{e \in E(\text{Icosa})} d(e) \le 2097/100 = 20.97 < 21 = U_{\mathrm{CP}}^{\Delta}(\text{Icosa})$, with no automorphism-invariance assumption.
+  - **Exact 3-block optimum & local rigidity (`lower.py`, `tangent.py`):** Exact enumeration over all $3^{11}$ colorings confirms $L_3(\text{Icosa}) = 81/4 = 20.25 > \mathrm{MaxCut} = 20$ (attained uniquely up to $\mathrm{Aut}(\text{Icosa}) \times S_3$ by $(9,9,9)$ partitions). An exact rational dual certificate proves $\operatorname{total}(d) - 81/4 \le (-1/9 + (1220/9)\varepsilon)W$, excluding any improvement within $\ell_\infty$-distance $1/1220$ of every optimal 3-block table.
+
 ## Building & Verifying Everything
 
 ```bash

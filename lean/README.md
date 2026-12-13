@@ -16,4 +16,4 @@ cd lean
 lake build
 ```
 
-See [`formalization.yaml`](formalization.yaml) and [`docs/`](docs/) for per-family scope notes and theorem tables.
+See [`formalization.yaml`](formalization.yaml) and [`docs/`](docs/) for per-family scope notes and theorem tables, and [`Challenges/`](Challenges/README.md) for open North-Star challenge specifications.

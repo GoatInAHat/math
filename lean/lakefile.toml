@@ -1,6 +1,9 @@
 name = "MathFrontier"
 version = "0.1.0"
-defaultTargets = ["MathFrontier"]
+defaultTargets = ["MathFrontier", "Challenges"]
 
 [[lean_lib]]
 name = "MathFrontier"
+
+[[lean_lib]]
+name = "Challenges"

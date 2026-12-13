@@ -1,5 +1,6 @@
 import MathFrontier.DirectedMetricRepair
-import MathFrontier.InfiniteGraphTensors
 import MathFrontier.MetricRoutingDuality
+import MathFrontier.CausalCollapse
+import MathFrontier.InfiniteGraphTensors
 import MathFrontier.OddCyclePtolemy
 import MathFrontier.IcosahedronCAT0

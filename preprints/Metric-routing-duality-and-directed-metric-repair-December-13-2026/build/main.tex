@@ -10,7 +10,7 @@
 \newtheorem{definition}[theorem]{Definition}
 
 \title{Metric-Routing Duality and Exact Directed-Metric Repair}
-\author{GoatInAHat Math Collective}
+\author{Bennett Vernon}
 \date{December 13, 2026}
 
 \begin{document}
@@ -52,6 +52,9 @@ Whenever $W(u,v) \le Q(u,v) + R_{\mathcal{F}}(u,v)$ for all $u,v < n$, every pse
 \end{theorem}
 Companion Family~002 instantiates this collapse across three infinite non-bipartite graph families and sparse super-MaxCut circulants.
 
+\section{Discrete Hodge--Helmholtz Split and Causal Operator Collapse}
+Complementing the primal--dual core, \texttt{MathFrontier.CausalCollapse} proves in pure Lean~4.35.0 (over any linearly ordered field) the exact discrete Hodge--Helmholtz decomposition $d = d_{\mathrm{sym}} + \nabla f + H$, the complete \emph{if and only if} converse to the Randers zero-circulation obstruction (\texttt{randers\_iff\_zero\_circulation}, \texttt{randers\_iff\_curl\_free}), Green's identity and the orthogonal Coulomb split, and the certified operator-compression bound (\texttt{causal\_collapse}) showing that directed repair distortion $\varepsilon$ at temperature $\tau$ composes with a symmetric radius-$r_0$ key cover and in-cluster asymmetry $\le 2\rho$ into a unified row-difference error $\le 2\varepsilon + 2(r_0+\rho)/\tau$. Combinatorial Hodge splits are classical (HodgeRank, 2011; applied to attention fields in arXiv:2610.14971); our contribution is the zero-dependency machine-checked equivalence with Randers zero circulation and exact composition with directed-metric repair.
+
 \section{Formal Verification}
-All results are proved without external dependencies in Lean~4.35.0 (\texttt{MathFrontier.DirectedMetricRepair} and \texttt{MathFrontier.MetricRoutingDuality}), with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only.
+All results are proved without external dependencies in Lean~4.35.0 (\texttt{MathFrontier.DirectedMetricRepair}, \texttt{MathFrontier.MetricRoutingDuality}, and \texttt{MathFrontier.CausalCollapse}), with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only.
 \end{document}

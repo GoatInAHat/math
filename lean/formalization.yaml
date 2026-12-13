@@ -16,6 +16,7 @@ families:
     modules:
       - MathFrontier.DirectedMetricRepair
       - MathFrontier.MetricRoutingDuality
+      - MathFrontier.CausalCollapse
     theorems:
       - MathFrontier.DirectedMetricRepair.repair_lower_bound
       - MathFrontier.DirectedMetricRepair.repair_achievable
@@ -26,6 +27,13 @@ families:
       - MathFrontier.MetricRoutingDuality.routingNet_nonpos
       - MathFrontier.MetricRoutingDuality.massDensity_bound
       - MathFrontier.MetricRoutingDuality.metric_routing_collapse
+      - MathFrontier.CausalCollapse.hodge_split
+      - MathFrontier.CausalCollapse.randers_iff_zero_circulation
+      - MathFrontier.CausalCollapse.randers_iff_curl_free
+      - MathFrontier.CausalCollapse.symmetric_slice_iff
+      - MathFrontier.CausalCollapse.green_identity
+      - MathFrontier.CausalCollapse.coulomb_split
+      - MathFrontier.CausalCollapse.causal_collapse
 
   - id: "002"
     title: "Infinite graph tensor families via metric routing"

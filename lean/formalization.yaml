@@ -10,35 +10,9 @@ policy:
 
 families:
   - id: "001"
-    title: "Metric-routing duality and directed metric repair"
-    preprint: "preprints/Metric-routing-duality-and-directed-metric-repair-December-13-2026/paper.pdf"
+    title: "Exact Zhou-Copositive Metric Bounds for Möbius Ladders, Odd Prisms, Bridge-Glued Spindles, and Sparse Circulants"
+    preprint: "preprints/Exact-asymptotic-rank-of-Mobius-ladders-odd-prisms-and-bridge-spindles-December-13-2026/paper.pdf"
     doc: "lean/docs/001.md"
-    modules:
-      - MathFrontier.DirectedMetricRepair
-      - MathFrontier.MetricRoutingDuality
-      - MathFrontier.CausalCollapse
-    theorems:
-      - MathFrontier.DirectedMetricRepair.repair_lower_bound
-      - MathFrontier.DirectedMetricRepair.repair_achievable
-      - MathFrontier.DirectedMetricRepair.randers_cycle_circulation_zero
-      - MathFrontier.DirectedMetricRepair.two_error_rigidity_zero
-      - MathFrontier.DirectedMetricRepair.two_error_rigidity_sharp
-      - MathFrontier.MetricRoutingDuality.walk_tri_le
-      - MathFrontier.MetricRoutingDuality.routingNet_nonpos
-      - MathFrontier.MetricRoutingDuality.massDensity_bound
-      - MathFrontier.MetricRoutingDuality.metric_routing_collapse
-      - MathFrontier.CausalCollapse.hodge_split
-      - MathFrontier.CausalCollapse.randers_iff_zero_circulation
-      - MathFrontier.CausalCollapse.randers_iff_curl_free
-      - MathFrontier.CausalCollapse.symmetric_slice_iff
-      - MathFrontier.CausalCollapse.green_identity
-      - MathFrontier.CausalCollapse.coulomb_split
-      - MathFrontier.CausalCollapse.causal_collapse
-
-  - id: "002"
-    title: "Infinite graph tensor families via metric routing"
-    preprint: "preprints/Infinite-graph-tensor-families-via-metric-routing-December-13-2026/paper.pdf"
-    doc: "lean/docs/002.md"
     modules:
       - MathFrontier.InfiniteGraphTensors
     theorems:
@@ -49,14 +23,12 @@ families:
       - MathFrontier.InfiniteGraphTensors.circulant_c9_12_bound
       - MathFrontier.InfiniteGraphTensors.circulant_c8_12_bound
 
-  - id: "003"
-    title: "Quadratic Ptolemy certificates, CAT(0) separation for the icosahedron, and curvature barriers"
-    preprint: "preprints/Quadratic-Ptolemy-certificates-and-CAT0-separation-for-the-icosahedron-December-13-2026/paper.pdf"
-    doc: "lean/docs/003.md"
+notes:
+  - doc: "notes/README.md"
     modules:
-      - MathFrontier.QuadraticRouting
-      - MathFrontier.IcosahedronCAT0
-      - MathFrontier.OddCyclePtolemy
+      - MathFrontier.Notes.QuadraticRouting
+      - MathFrontier.Notes.IcosahedronCAT0
+      - MathFrontier.Notes.OddCyclePtolemy
     theorems:
       - Quadratic.polarization
       - Quadratic.quadratic_routing_collapse
@@ -65,13 +37,3 @@ families:
       - Icosa.icosahedron
       - Icosa.upper
       - Seven.upper
-
-challenges:
-  - file: "lean/Challenges/IntrinsicInferenceGeometry.lean"
-    open_statements:
-      - Challenges.IntrinsicInferenceGeometry.Statement_MetricCompressibilityCollapse
-    proved_statements:
-      - Challenges.IntrinsicInferenceGeometry.proof_IntrinsicInvariance
-      - Challenges.IntrinsicInferenceGeometry.proof_CurvatureAndCurlObstruction
-      - Challenges.IntrinsicInferenceGeometry.proof_BackreactionAndCausalFocusing
-      - Challenges.IntrinsicInferenceGeometry.proof_BilevelMDLDefinitionIdentifiability

@@ -1,0 +1,231 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\COP}{\mathcal{COP}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+
+\title[Exact Zhou-Copositive Bounds for Infinite Graph Tensor Families]{Exact Zhou-Copositive Metric Bounds for M\"obius Ladders, Odd Prisms, Bridge-Glued Spindles, and Sparse Circulants}
+\author{Bennett Vernon}
+\date{December 13, 2026}
+
+\begin{document}
+\begin{abstract}
+We prove unconditional metric upper bounds under Zhou's quadratic copositive mass constraint $c J - 2 d \in \COP_n$---using only triangle inequalities and elementary copositivity tests, with no $\mathrm{CAT}(0)$ curvature assumption---for three infinite families of non-bipartite graphs and two sparse $4$-regular circulants:
+\begin{enumerate}
+  \item every even M\"obius ladder $M_{4k}$ ($k \ge 1$, $6k$ edges): $\sum_{e \in E(M_{4k})} d(e) \le (6k-2)\,c = \MaxCut(M_{4k})\,c$ (including the Wagner graph $M_8$ at $k=2$);
+  \item every odd prism $Y_{2k+1} = C_{2k+1} \square K_2$ ($k \ge 1$, $6k+3$ edges): $\sum_{e \in E(Y_{2k+1})} d(e) \le (6k+1)\,c = \MaxCut(Y_{2k+1})\,c$;
+  \item every bridge-glued $K_{2k}^-$ spindle ($k \ge 2$, $4k^2-2k-1$ edges): $\sum_{e \in E(\mathrm{Spindle}_k)} d(e) \le 2k^2\,c = \MaxCut(\mathrm{Spindle}_k)\,c$ (specializing to the $7$-vertex Moser spindle at $k=2$);
+  \item the circulant $C_9(1,2)$ ($18$ edges, $\MaxCut = 12$, three-block bound $L_3 = 27/2$): $2\sum_{e \in E(C_9(1,2))} d(e) \le 27\,c$, achieving strict super-maximum-cut equality without $\mathrm{CAT}(0)$ constraints; and
+  \item the circulant $C_8(1,2)$ ($16$ edges, $\MaxCut = 12$): $\sum_{e \in E(C_8(1,2))} d(e) \le 12\,c$.
+\end{enumerate}
+The even M\"obius ladders $M_{4k}$ and odd prisms $Y_{2k+1}$ have cut deficit $W - M = 2$ and thus lie in the two-deletion near-bipartite class of Wang, Cao, Li, and Gao~(2026), where Theorem~26 gives the general bound $W - 2 + \frac{1}{W-4}$ and Conjecture~39 asks whether exactness holds throughout the class. Conditional on Zhou's spectral copositivity theorem (arXiv:2610.34273v3), our bounds eliminate the $\frac{1}{W-4}$ slack on both infinite cubic families and determine the exact asymptotic graph tensor rank of every M\"obius ladder, every prism graph, every bridge-glued $K_{2k}^-$ spindle, $C_9(1,2)$, and $C_8(1,2)$ over every field $\F$. All six unconditional metric theorems are formally verified over arbitrary linearly ordered fields in zero-dependency Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only).
+\end{abstract}
+\maketitle
+
+\section{Introduction and Context}
+For a finite simple graph $G = (V, E)$ on $n = |V|$ vertices and an integer $q \ge 2$, the graph tensor $\mathsf{GT}_q(G)$ over a field $\F$ places a $q$-dimensional identity tensor on each edge $e \in E$ and groups incident half-edges at each vertex $v \in V$ into a single tensor leg of dimension $q^{\deg(v)}$~\cite{CVZ19}. Its asymptotic rank exponent is
+\[
+  \Gamma_{\F}(G) := \log_q \widetilde{\mathrm{R}}_{\F}\bigl(\mathsf{GT}_q(G)\bigr)
+  = \max_{\phi \in \Phi_{n,\F}} \sum_{e \in E} P_e^{(\phi)},
+\]
+where $\Phi_{n,\F}$ is Strassen's asymptotic spectrum of order-$n$ tensors over $\F$ and $P_{uv}^{(\phi)} = \log_2 \phi(E_{uv}^{(2)}) \in [0,1]$ is the induced wire-price pseudometric~\cite{Strassen88,Zhou26a}.
+
+Two elementary lower bounds are the maximum-cut flattening bound $\MaxCut(G)$ and the three-block rectangular matrix multiplication restriction $L_3(G)$~\cite{WCLG26,Tomar26}. On the upper-bound side, Zhou~\cite{Zhou26a} proved that every spectral wire-price pseudometric satisfies the copositive mass constraint $J - 2 P^{(\phi)} \in \COP_n$, yielding the conic metric relaxation
+\[
+  \MaxCut(G) \le L_3(G) \le \Gamma_{\F}(G) \le U_{\mathrm{CP}}^{\Delta}(G)
+  := \max\Bigl\{\sum_{e \in E} d(e) : d \text{ pseudometric on } V,\; J - 2d \in \COP_n\Bigr\}.
+\]
+Subsequent work incorporated $\mathrm{CAT}(0)$ nonpositive curvature~\cite{OpenAI26,Zhou26b,Anand26,WCLG26,Tomar26,Bronder26} to close odd cycles, all graphs on at most six vertices, complements of odd cycles $C_7$--$C_{15}$, and the Petersen graph.
+
+A natural structural benchmark is the \emph{two-deletion class} of Wang, Cao, Li, and Gao~\cite{WCLG26}: graphs made bipartite by deleting at most two edges (cut deficit $W - M \le 2$). At unit weights with cut deficit $2$, Wang et al.~\cite[Theorem~26]{WCLG26} proved the general upper bound
+\[
+  \Gamma_{\F}(G) \le W - 2 + \frac{1}{W - 4},
+\]
+and left open whether $\Gamma_{\F}(G, w) = L_3(G, w)$ holds throughout the two-deletion class~\cite[Conjecture~39]{WCLG26}.
+
+In this note we show that two canonical infinite families of non-bipartite cubic graphs in the two-deletion class---all even M\"obius ladders $M_{4k}$ ($k \ge 1$) and all odd prisms $C_{2k+1} \square K_2$ ($k \ge 1$)---satisfy exact maximum-cut equality already at the linear metric-copositive level $U_{\mathrm{CP}}^{\Delta}(G) = \MaxCut(G)$, removing the $\frac{1}{W-4}$ slack completely without invoking $\mathrm{CAT}(0)$ curvature. We also establish exact equality for a third infinite family with quadratically growing cut deficit $2k^2 - 2k - 1$ (bridge-glued $K_{2k}^-$ spindles, generalizing the Moser spindle), together with two sparse $4$-regular circulants, including $C_9(1,2)$ where $U_{\mathrm{CP}}^{\Delta}(C_9(1,2)) = L_3(C_9(1,2)) = 27/2 > 12 = \MaxCut(C_9(1,2))$.
+
+\begin{remark}[Disclosure and Scope]
+The metric proofs, exploratory LP certificate searches, and Lean~4.35.0 formalizations in this work were developed by the author in collaboration with frontier reasoning models (Gemini~4~Neon, GPT~6.3~Astra, and Claude~Fable~5.2). All six unconditional metric inequalities are formally machine-checked in Lean~4.35.0 with zero external dependencies, zero \texttt{sorry}, and standard axioms only. Passing from these metric bounds to exact asymptotic graph tensor rank is conditional on Zhou's unrefereed spectral copositivity theorem~\cite{Zhou26a} (and rectangular matrix multiplication lower bounds~\cite{OpenAI26,WCLG26} for $C_9(1,2)$).
+\end{remark}
+
+\section{Preliminaries and the Pairing Lemma}
+Let $\alpha$ be a linearly ordered field and let $d : \{0,\dots,n-1\}^2 \to \alpha$ be a pseudometric: $d(u,u) = 0$, $d(u,v) = d(v,u)$, and $d(u,w) \le d(u,v) + d(v,w)$ for all $u,v,w < n$. We say $d$ obeys \emph{Zhou's quadratic mass bound with constant $c$} if for every nonnegative vector $a : \{0,\dots,n-1\} \to \alpha$,
+\begin{equation}\label{eq:zhou}
+  2 \sum_{u=0}^{n-1} \sum_{v=0}^{n-1} a_u a_v\, d(u,v) \le \Bigl(\sum_{u=0}^{n-1} a_u\Bigr)^2 c.
+\end{equation}
+We need only three specializations of~\eqref{eq:zhou}:
+\begin{itemize}
+  \item \emph{Uniform mass} $a \equiv 1$: $2\sum_{u,v < n} d(u,v) \le n^2 c$.
+  \item \emph{Pair mass} $a = e_u + e_v$ ($u \ne v$): $4\,d(u,v) \le 4c$, hence $d(u,v) \le c$.
+  \item \emph{Subset indicator} $a = \mathbf{1}_S$: $2\sum_{u,v \in S} d(u,v) \le |S|^2 c$.
+\end{itemize}
+
+\begin{lemma}[Inductive Pairing Lemma; Lean: \texttt{pair\_chain\_bound}]\label{lem:pairing}
+Let $A \in \alpha$, $p \in \mathbb{N}$, and $X_0, \dots, X_{p-1} \in \alpha$. Suppose that
+\begin{enumerate}
+  \item $A \le X_j + X_{j+1}$ for every $0 \le j < p - 1$, and
+  \item $A \le 2 X_{p-1}$ whenever $p \ge 1$.
+\end{enumerate}
+Then $p\,A \le 2 \sum_{j=0}^{p-1} X_j$.
+\end{lemma}
+\begin{proof}
+By strong induction on $p$. The case $p = 0$ is $0 \le 0$, and $p = 1$ is hypothesis~(2). For $p + 2$, hypothesis~(1) at $j = 0$ gives $2A \le 2(X_0 + X_1)$, while the induction hypothesis on $(X_2, \dots, X_{p+1})$ gives $pA \le 2\sum_{j=2}^{p+1} X_j$. Summing yields $(p+2)A \le 2\sum_{j=0}^{p+1} X_j$.
+\end{proof}
+
+\section{Infinite Family 1: Every Even M\"obius Ladder $M_{4k}$}
+For $k \ge 1$, the M\"obius ladder $M_{4k}$ has vertex set $\mathbb{Z}/4k\mathbb{Z}$ and $6k$ edges: the $4k$ rim edges $(i, i+1)$ and the $2k$ diameters $(i, i+2k)$ ($0 \le i < 2k$). For $k = 1$, $M_4 = K_4$; for $k = 2$, $M_8$ is the Wagner graph.
+
+\begin{lemma}\label{lem:mobius-cut}
+For every $k \ge 1$, $\MaxCut(M_{4k}) = 6k - 2$, and $M_{4k}$ becomes bipartite upon deleting two rim edges.
+\end{lemma}
+\begin{proof}
+Partition $\mathbb{Z}/4k\mathbb{Z}$ into $A = \{0, 2, \dots, 2k-2\} \cup \{2k+1, 2k+3, \dots, 4k-1\}$ and $B = V \setminus A$. Every diameter $(i, i+2k)$ joins opposite parities shifted by $2k$, hence crosses $(A, B)$, while exactly two rim edges, $(2k-1, 2k)$ and $(4k-1, 0)$, stay inside a part. Thus $(A, B)$ cuts $6k - 2$ edges and deleting those two rim edges leaves a bipartite graph. Since $M_{4k}$ contains two edge-disjoint odd cycles, no cut can exceed $6k - 2$.
+\end{proof}
+
+\begin{theorem}[Lean: \texttt{mobius\_ladder\_bound}]\label{thm:mobius}
+For every $k \ge 1$ and every pseudometric $d$ on $4k$ vertices satisfying~\eqref{eq:zhou} with constant $c$,
+\[
+  \sum_{i=0}^{4k-1} d\bigl(i, (i+1)\bmod 4k\bigr) + \sum_{i=0}^{2k-1} d(i, i+2k) \le (6k - 2)\,c.
+\]
+\end{theorem}
+\begin{proof}
+For $0 \le r < 4k$, set $S_r := \sum_{i=0}^{4k-1} d(i, (i+r)\bmod 4k)$, and let $E_{2k} := \sum_{i=0}^{2k-1} d(i, i+2k)$. By symmetry and cyclic shift invariance, $S_0 = 0$, $S_{4k-r} = S_r$, and $S_{2k} = 2 E_{2k}$. Reindexing $v = (u+r)\bmod 4k$ yields
+\[
+  \sum_{u,v < 4k} d(u,v) = \sum_{r=0}^{4k-1} S_r = 2\sum_{r=1}^{2k-1} S_r + 2 E_{2k}.
+\]
+Uniform mass~\eqref{eq:zhou} gives $4\bigl(\sum_{r=1}^{2k-1} S_r + E_{2k}\bigr) \le 16k^2 c$, i.e.,
+\begin{equation}\label{eq:mob-unif}
+  S_1 + \sum_{r=2}^{2k-1} S_r + E_{2k} \le 4k^2 c.
+\end{equation}
+For each $0 \le j < k - 1$ and every $i < 4k$, the triangle inequality via $w = (i + 2j + 3)\bmod 4k$ gives
+\[
+  d(i, i+1) \le d\bigl(i, i+(2j+3)\bigr) + d\bigl(i+1, (i+1)+(2j+2)\bigr).
+\]
+Summing over $i$ yields $S_1 \le S_{2j+2} + S_{2j+3}$, and summing over $j = 0,\dots,k-2$ gives $(k-1) S_1 \le \sum_{r=2}^{2k-1} S_r$. Substituting into~\eqref{eq:mob-unif} gives $k S_1 + E_{2k} \le 4k^2 c$. Finally, the $2k$ diameter pair bounds $d(i, i+2k) \le c$ yield $(k-1) E_{2k} \le 2k(k-1) c$. Adding gives
+\[
+  k(S_1 + E_{2k}) \le \bigl(4k^2 + 2k(k-1)\bigr)c = k(6k - 2)c.
+\]
+Dividing by $k \ge 1$ completes the proof.
+\end{proof}
+
+\begin{corollary}
+Conditional on Zhou~\cite{Zhou26a}, every M\"obius ladder $M_{2r}$ ($r \ge 2$) satisfies $\Gamma_{\F}(M_{2r}) = \MaxCut(M_{2r})$ over every field $\F$: namely $3r - 2$ for even $r$ and $3r$ for odd $r$ (where $M_{2r}$ is bipartite).
+\end{corollary}
+
+\section{Infinite Family 2: Every Odd Prism $Y_{2k+1} = C_{2k+1} \square K_2$}
+For $k \ge 1$, set $m = 2k + 1$. The prism $Y_m = C_m \square K_2$ has $2m$ vertices: top ring $\{0,\dots,m-1\}$ and bottom ring $\{m,\dots,2m-1\}$, with $2m$ ring edges and $m$ rungs $(i, m+i)$. Deleting one ring edge from each $C_m$ (say $(m-1, 0)$ and $(2m-1, m)$) makes $Y_m$ bipartite, and alternating signs around the remaining paths cuts all $m$ rungs and $2m-2$ ring edges, so $\MaxCut(Y_m) = 3m - 2 = 6k + 1$ and the cut deficit is $W - M = 2$.
+
+\begin{theorem}[Lean: \texttt{odd\_prism\_bound}]\label{thm:prism}
+For every $k \ge 1$ ($m = 2k+1$) and every pseudometric $d$ on $2m$ vertices satisfying~\eqref{eq:zhou} with constant $c$,
+\[
+  \sum_{i=0}^{m-1}\Bigl(d\bigl(i, (i+1)\bmod m\bigr) + d\bigl(m+i, m+(i+1)\bmod m\bigr)\Bigr)
+  + \sum_{i=0}^{m-1} d(i, m+i) \le (6k + 1)\,c.
+\]
+\end{theorem}
+\begin{proof}
+For $0 \le r < m$, define the same-ring and cross-ring orbit sums
+\[
+  A_r := \sum_{i=0}^{m-1}\bigl(d(i, i+r) + d(m+i, m+i+r)\bigr), \qquad
+  B_r := \sum_{i=0}^{m-1}\bigl(d(i, m+i+r) + d(m+i, i+r)\bigr),
+\]
+with indices modulo $m$ inside each ring, and set $R := \sum_{i=0}^{m-1} d(i, m+i)$. Then $A_0 = 0$, $B_0 = 2R$, $A_{m-r} = A_r$, and $B_{m-r} = B_r$. Splitting the $2m \times 2m$ double sum into its four $m \times m$ blocks gives
+\[
+  \sum_{u,v < 2m} d(u,v) = 2\sum_{r=1}^{k} A_r + 2R + 2\sum_{r=1}^{k} B_r,
+\]
+so uniform mass~\eqref{eq:zhou} yields
+\begin{equation}\label{eq:prism-unif}
+  2 A_1 + 2\sum_{r=2}^{k} A_r + 2R + 2\sum_{r=1}^{k} B_r \le 2 m^2 c.
+\end{equation}
+For $1 \le r \le k$, applying the triangle inequality via $(i+r+1)\bmod m$ in the same ring gives $A_1 \le A_r + A_{r+1}$, and at $r = k$ symmetry $A_{k+1} = A_{m-k} = A_k$ gives $A_1 \le 2 A_k$. Lemma~\ref{lem:pairing} on $(A_2,\dots,A_k)$ ($p = k - 1$) yields $(k-1) A_1 \le 2\sum_{r=2}^{k} A_r$. Identically, cross-ring triangles via $m + (i+r+1)\bmod m$ give $A_1 \le B_r + B_{r+1}$ and $A_1 \le 2 B_k$, so Lemma~\ref{lem:pairing} on $(B_1,\dots,B_k)$ ($p = k$) yields $k A_1 \le 2\sum_{r=1}^{k} B_r$.
+
+Substituting both bounds into~\eqref{eq:prism-unif} gives $(2 + (k-1) + k) A_1 + 2R = m A_1 + 2R \le 2 m^2 c$. The $m$ rung pair bounds give $R \le m c$, hence $(m - 2) R \le m(m - 2) c$. Adding gives
+\[
+  m (A_1 + R) \le \bigl(2m^2 + m(m-2)\bigr) c = m(3m - 2)c = m(6k + 1)c.
+\]
+Dividing by $m = 2k + 1 > 0$ completes the proof.
+\end{proof}
+
+\begin{corollary}
+Conditional on Zhou~\cite{Zhou26a}, every prism graph $C_m \square K_2$ ($m \ge 3$) satisfies $\Gamma_{\F}(C_m \square K_2) = \MaxCut(C_m \square K_2)$ over every field $\F$: namely $3m - 2$ for odd $m$ and $3m$ for even $m$.
+\end{corollary}
+
+\section{Infinite Family 3: Bridge-Glued $K_{2k}^-$ Spindles}
+For $k \ge 2$, construct $\mathrm{Spindle}_k$ on $4k - 1$ vertices by taking a left clique $K_{2k}$ on $L = \{0, 1, \dots, 2k-1\}$ missing edge $(0, 2k-1)$, a right clique $K_{2k}$ on $R = \{0, 2k, \dots, 4k-2\}$ missing edge $(0, 4k-2)$, and adding the bridge edge $(2k-1, 4k-2)$. At $k = 2$ this is the $7$-vertex, $11$-edge Moser spindle. Placing $k$ vertices of $L$ (including $0$ and $2k-1$) and $k$ vertices of $R$ (including $0$, excluding $4k-2$) on one side of a cut yields $k^2 + (k^2 - 1) + 1 = 2k^2$ cut edges, so $\MaxCut(\mathrm{Spindle}_k) \ge 2k^2$ and the cut deficit is $2k^2 - 2k - 1$.
+
+\begin{theorem}[Lean: \texttt{bridge\_spindle\_bound}, \texttt{moser\_spindle\_bound}]\label{thm:spindle}
+For every $k \ge 2$ and every pseudometric $d$ on $4k-1$ vertices satisfying~\eqref{eq:zhou} with constant $c$,
+\[
+  \sum_{e \in E(\mathrm{Spindle}_k)} d(e) \le 2 k^2\,c.
+\]
+\end{theorem}
+\begin{proof}
+Applying~\eqref{eq:zhou} to the subset indicators $\mathbf{1}_L$ and $\mathbf{1}_R$ (each of size $2k$) gives
+\[
+  2\sum_{e \in E_L} d(e) + 2\,d(0, 2k-1) \le 2k^2 c, \qquad
+  2\sum_{e \in E_R} d(e) + 2\,d(0, 4k-2) \le 2k^2 c.
+\]
+Adding twice the single triangle inequality $d(2k-1, 4k-2) \le d(0, 2k-1) + d(0, 4k-2)$ cancels both missing clique edges and yields $2\sum_{e \in E(\mathrm{Spindle}_k)} d(e) \le 4k^2 c$, proving the bound.
+\end{proof}
+
+\section{Sparse $4$-Regular Circulants: $C_9(1,2)$ and $C_8(1,2)$}
+The circulant $C_n(1,2)$ has vertex set $\mathbb{Z}/n\mathbb{Z}$ and edges connecting pairs at cyclic step $1$ or $2$.
+
+\begin{theorem}[Lean: \texttt{circulant\_c9\_12\_bound}, \texttt{circulant\_c8\_12\_bound}]\label{thm:circulants}
+For every pseudometric $d$ satisfying~\eqref{eq:zhou} with constant $c$:
+\begin{enumerate}
+  \item on $C_9(1,2)$ ($18$ edges, $\MaxCut = 12$, $L_3 = 27/2$), $2\sum_{e \in E(C_9(1,2))} d(e) \le 27\,c$;
+  \item on $C_8(1,2)$ ($16$ edges, $\MaxCut = 12$), $\sum_{e \in E(C_8(1,2))} d(e) \le 12\,c$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $E_r$ denote the sum of $d(i, i+r)$ over unordered step-$r$ pairs.
+On $C_9(1,2)$, uniform mass~\eqref{eq:zhou} gives $E_1 + E_2 + E_3 + E_4 \le \frac{81}{4} c$. The cyclic triangles $d(i, i+1) \le d(i, i+4) + d(i+4, i+1)$ and $d(i, i+2) \le d(i, i+5) + d(i+5, i+2)$ give $E_1 \le E_3 + E_4$ and $E_2 \le E_3 + E_4$; averaging yields $\frac{1}{2}(E_1 + E_2) \le E_3 + E_4$. Adding to the uniform bound gives $\frac{3}{2}(E_1 + E_2) \le \frac{81}{4} c$, i.e., $E_1 + E_2 \le \frac{27}{2} c$. Partitioning $\mathbb{Z}/9\mathbb{Z}$ by residue modulo $3$ puts $6$ edges between each pair of blocks, giving $L_3(C_9(1,2)) \ge \omega(6,6,6) = \frac{9}{4}\cdot 6 = \frac{27}{2}$.
+
+On $C_8(1,2)$, uniform mass gives $E_1 + E_2 + E_3 + E_4 \le 16c$; the triangles $d(i,i+1) \le d(i,i+4) + d(i+4,i+1)$ and $d(i,i+2) \le d(i,i+5) + d(i+5,i+2)$ give $E_1 \le 2 E_4 + E_3$ and $E_2 \le 2 E_3$; and the $8$ step-$2$ pair bounds give $E_2 \le 8c$. Taking $\frac{2}{3}(\text{uniform}) + \frac{1}{3}(E_1 \le 2E_4+E_3) + \frac{1}{6}(E_2 \le 2E_3) + \frac{1}{6}(E_2 \le 8c)$ eliminates $E_3$ and $E_4$ and yields $E_1 + E_2 \le (\frac{32}{3} + \frac{4}{3})c = 12c$.
+\end{proof}
+
+\section{Formal Verification}
+All theorems in Sections~3--6 are formalized without external dependencies in Lean~4.35.0 (\texttt{lean/MathFrontier/InfiniteGraphTensors.lean}), over arbitrary linearly ordered fields using Lean core's \texttt{Lean.Grind} algebra classes. Every main theorem depends solely on the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero \texttt{native\_decide}. Auxiliary symmetry-reduced LP search scripts live in \texttt{experiments/graph\_tensors/}.
+
+\begin{thebibliography}{9}
+\bibitem{Anand26}
+E.~T. Anand, \emph{The asymptotic rank of the five-cycle tensor}, arXiv:2611.36285v1 (Nov. 2026).
+
+\bibitem{Bronder26}
+J.~Bronder, \emph{A sharp four-point $\mathrm{CAT}(0)$-copositive bound on the Petersen graph and its conditional consequence for graph tensor rank}, arXiv:2612.10117v1 (Dec. 2026).
+
+\bibitem{CVZ19}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput. Complexity \textbf{28} (2019), 57--111.
+
+\bibitem{OpenAI26}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} and \emph{The matrix multiplication exponent is nine fourths}, Preprints, \url{https://github.com/openai/math} (Nov. 2026).
+
+\bibitem{Strassen88}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. \textbf{384} (1988), 102--152.
+
+\bibitem{Tomar26}
+T.~S. Tomar, \emph{Euclidean prices for tensors and graphs}, Hexagon 2612.00226v4 (Dec. 2026).
+
+\bibitem{WCLG26}
+Z.~Wang, Y.~Cao, H.~Li, and X.-S. Gao, \emph{Three-block bounds for the asymptotic rank of weighted graph tensors}, arXiv:2611.37796v1 (Nov. 2026).
+
+\bibitem{Zhou26a}
+H.~Zhou, \emph{Asymptotic rank of weighted graph tensors via completely positive bounds}, arXiv:2610.34273v3 (Nov. 2026).
+
+\bibitem{Zhou26b}
+H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec. 2026).
+\end{thebibliography}
+\end{document}

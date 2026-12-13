@@ -1,0 +1,59 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Exact Zhou-Copositive Bounds for Three Infinite Non-Bipartite Graph Tensor Families}
+\author{GoatInAHat Math Collective}
+\date{December 13, 2026}
+
+\begin{document}
+\begin{abstract}
+Instantiating the Metric-Routing Collapse principle of Family~001, we prove unconditional Zhou-copositive metric upper bounds in pure Lean~4.35.0 (over arbitrary linearly ordered fields, requiring no $\mathrm{CAT}(0)$ curvature) for three infinite families of non-bipartite graphs and two sparse circulant benchmarks: every even M\"obius ladder $M_{4k}$ ($k\ge 1$, sharp bound $6k-2$), every odd prism $Y_{2k+1} = C_{2k+1}\square K_2$ ($k\ge 1$, sharp bound $6k+1$), every bridge-glued $K_{2k}^-$ spindle ($k\ge 2$, sharp bound $2k^2$, specializing to the Moser spindle at $k=2$), circulant $C_9(1,2)$ (sharp bound $27/2$, strictly exceeding $\mathrm{MaxCut}=12$ and matching the 3-block rectangular-MM bound $L_3$), and circulant $C_8(1,2)$ (sharp bound $12$). Combined with bipartite cases and Zhou's spectral duality (arXiv:2610.34273v3), these theorems determine the exact asymptotic graph tensor rank of every M\"obius ladder, every prism graph, and every bridge-glued $K_{2k}^-$ spindle over every field.
+\end{abstract}
+\maketitle
+
+\section{Main Unconditional Metric Theorems}
+Let $d$ be a pseudometric on $\{0,\dots,n-1\}$ over any linearly ordered field $\alpha$ satisfying Zhou's quadratic copositive mass bound $2\sum_{u,v} a_u a_v d_{uv} \le (\sum_u a_u)^2 c$ for all $a \ge 0$.
+
+\begin{theorem}[All Even M\"obius Ladders; Lean: \texttt{mobius\_ladder\_bound}]
+For every integer $k \ge 1$, the $6k$-edge M\"obius ladder $M_{4k}$ satisfies
+\[
+  \sum_{e \in E(M_{4k})} d(e) \le (6k - 2)\,c = \mathrm{MaxCut}(M_{4k})\,c.
+\]
+\end{theorem}
+The proof pairs all $2k-2$ non-edge chord orbits into $(k-1)$ cyclic triangle bounds $S_1 \le S_{2j} + S_{2j+1}$ against the uniform Zhou test and the $2k$ diameter pair bounds. At $k=2$, this closes the Wagner graph $M_8$ ($\le 10c$).
+
+\begin{theorem}[All Odd Prisms; Lean: \texttt{odd\_prism\_bound}]
+For every integer $k \ge 1$, the $(6k+3)$-edge prism graph $Y_{2k+1} = C_{2k+1} \square K_2$ satisfies
+\[
+  \sum_{e \in E(Y_{2k+1})} d(e) \le (6k + 1)\,c = \mathrm{MaxCut}(Y_{2k+1})\,c.
+\]
+\end{theorem}
+The proof establishes a 4-line inductive pairing lemma: any sequence $X_0,\dots,X_{p-1}$ obeying $A \le X_j + X_{j+1}$ and $A \le 2 X_{p-1}$ satisfies $pA \le 2\sum X_j$. Applying this to both the $(k-1)$ non-edge same-ring orbits and the $k$ non-edge cross-ring orbits collapses uniform Zhou + $m$ rung pair bounds directly to $(3m-2)c = (6k+1)c$.
+
+\begin{theorem}[All Bridge-Glued $K_{2k}^-$ Spindles; Lean: \texttt{bridge\_spindle\_bound}, \texttt{moser\_spindle\_bound}]
+For every integer $k \ge 2$, glue two copies of $K_{2k}-e$ on $4k-1$ vertices at one shared missing-edge apex $0$ and add the bridge edge between their opposite missing-edge tips. Then
+\[
+  \sum_{e \in E(\mathrm{Spindle}_k)} d(e) \le 2k^2\,c = \mathrm{MaxCut}(\mathrm{Spindle}_k)\,c.
+\]
+At $k=2$, this is the 7-vertex Moser spindle ($\le 8c$), proved by two clique mass tests plus one triangle inequality.
+\end{theorem}
+
+\begin{theorem}[Sparse Circulants; Lean: \texttt{circulant\_c9\_12\_bound}, \texttt{circulant\_c8\_12\_bound}]
+On $C_9(1,2)$ ($\mathrm{MaxCut}=12$, $L_3=27/2$) and $C_8(1,2)$ ($\mathrm{MaxCut}=12$),
+\[
+  2\sum_{e \in E(C_9(1,2))} d(e) \le 27\,c, \qquad \sum_{e \in E(C_8(1,2))} d(e) \le 12\,c.
+\]
+\end{theorem}
+Notably, $C_9(1,2)$ achieves exact equality strictly above maximum cut ($27/2 > 12$) using linear metric routing alone, with zero $\mathrm{CAT}(0)$ constraints.
+
+\section{Consequence for Asymptotic Graph Tensor Rank}
+Conditional on Zhou's spectral copositivity theorem (arXiv:2610.34273v3) and three-block rectangular matrix multiplication lower bounds, every M\"obius ladder $M_{2r}$ ($r\ge 2$), every prism graph $C_m \square K_2$ ($m\ge 3$), every bridge-glued spindle $\mathrm{Spindle}_k$ ($k\ge 2$), and the circulants $C_8(1,2)$ and $C_9(1,2)$ have exact asymptotic rank exponents matching the stated bounds over every field.
+
+\section{Formal Verification}
+All theorems compile in zero-dependency Lean~4.35.0 (\texttt{MathFrontier.InfiniteGraphTensors}) with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only. Auxiliary symmetry-reduced LP and exact rational certificate tools live in \texttt{experiments/graph\_tensors/}.
+\end{document}

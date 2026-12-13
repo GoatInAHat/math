@@ -1,0 +1,6 @@
+name = "MathFrontier"
+version = "0.1.0"
+defaultTargets = ["MathFrontier"]
+
+[[lean_lib]]
+name = "MathFrontier"

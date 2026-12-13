@@ -26,7 +26,7 @@ Every theorem in `lean/` satisfies:
 - **Main Unconditional Metric Theorems** (each holds for every pseudometric $d$ satisfying Zhou's quadratic mass bound $c J - 2d \in \mathcal{COP}_n$, without requiring $\mathrm{CAT}(0)$ curvature):
   - **Every Even Möbius Ladder $M_{4k}$ ($k \ge 1$, `mobius_ladder_bound`):** $\sum_{e \in E(M_{4k})} d(e) \le (6k - 2) c = \mathrm{MaxCut}(M_{4k})\cdot c$ (special cases: $K_4 \to 4$, Wagner graph $M_8 \to 10$, $M_{12} \to 16$, ...). Combined with bipartite $M_{4k+2}$ and Zhou (arXiv:2610.34273v3), this determines the exact asymptotic graph tensor rank of **every Möbius ladder $M_{2r}$** over every field.
   - **Every Odd Prism $Y_{2k+1} = C_{2k+1} \square K_2$ ($k \ge 1$, `odd_prism_bound`):** $\sum_{e \in E(Y_{2k+1})} d(e) \le (6k + 1) c = \mathrm{MaxCut}(Y_{2k+1})\cdot c$ (special cases: $Y_3 \to 7$, $Y_5 \to 13$, $Y_7 \to 19$, ...). Combined with bipartite even prisms and Zhou (arXiv:2610.34273v3), this determines the exact asymptotic graph tensor rank of **every prism graph $C_m \square K_2$** over every field.
-  - **Moser Spindle ($n=7$, 11 edges, `moser_spindle_bound`):** $\sum_{e} d(e) \le 8c = \mathrm{MaxCut}(\mathrm{Moser})\cdot c$ (2 Zhou mass tests + 1 triangle inequality).
+  - **Every Bridge-Glued $K_{2k}^-$ Spindle ($k \ge 2$, `bridge_spindle_bound`):** Two copies of $K_{2k} - e$ ($4k - 1$ vertices, $4k^2 - 2k - 1$ edges) glued at one shared missing-edge apex with a bridge edge between their opposite missing-edge tips obey $\sum_e d(e) \le 2k^2 c = \mathrm{MaxCut}(\mathrm{Spindle}_k) \cdot c$ via 2 Zhou mass tests + 1 triangle inequality. Specializes at $k = 2$ to the **Moser spindle** (`moser_spindle_bound`, $\le 8c$).
   - **Circulant $C_9(1,2)$ ($n=9$, 18 edges, `circulant_c9_12_bound`):** $2\sum_{e} d(e) \le 27c$, strictly exceeding $\mathrm{MaxCut}=12$ and matching the 3-block rectangular-MM lower bound $L_3(C_9(1,2)) = 27/2$ without $\mathrm{CAT}(0)$ constraints.
   - **Circulant $C_8(1,2)$ ($n=8$, 16 edges, `circulant_c8_12_bound`):** $\sum_{e} d(e) \le 12c = \mathrm{MaxCut}(C_8(1,2))\cdot c$.
 - **Additional exact rational certificates in `experiments/graph_tensors/` (queued for Lean formalization):** Chvátal graph ($n=12$, exact bound $20 = \mathrm{MaxCut}$) and Grötzsch graph ($n=11$, numerical LP tight at $16 = \mathrm{MaxCut}$).
@@ -44,4 +44,4 @@ python3 experiments/directed_metric_repair.py --self-test
 cd experiments/odd_cycles && python3 verify.py
 ```
 
-See [`HISTORY.md`](HISTORY.md) for the chronological release log.
+See [`HISTORY.md`](HISTORY.md) for the chronological release log and [`TRAJECTORY.md`](TRAJECTORY.md) for the December 2026 frontier roadmap.

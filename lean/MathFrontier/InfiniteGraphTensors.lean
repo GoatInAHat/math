@@ -871,11 +871,188 @@ theorem circulant_c8_12_bound (d : Nat → Nat → α) (c : α)
 
 end BenchmarkGraphs
 
+-- ============================================================================
+-- INFINITE FAMILY 3: BRIDGE-GLUED K_{2k}^- SPINDLES (k ≥ 2, generalizing Moser)
+-- ============================================================================
+
+section BridgeSpindles
+
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+
+/--
+Vertices of the `k`-spindle (`n = 4k - 1`, `k ≥ 2`):
+  - Shared apex: `0`
+  - Left clique `K_{2k}` minus edge `(0, 2k - 1)`: vertices `{0, 1, …, 2k - 1}`
+  - Right clique `K_{2k}` minus edge `(0, 4k - 2)`: vertices `{0, 2k, …, 4k - 2}`
+  - Bridge edge: `(2k - 1, 4k - 2)`
+Total edges: `4k^2 - 2k - 1`, MaxCut: `2k^2`. For `k = 2`, this is the Moser spindle.
+-/
+def spindleDoubleEdgeSum (k : Nat) (d : Nat → Nat → α) : α :=
+  -- 2 * (all edges in Left clique minus (0, 2k - 1))
+  (sumTo (2 * k) (fun u => sumTo (2 * k) (fun v => d u v)) - 2 * d 0 (2 * k - 1)) +
+  -- 2 * (all edges in Right clique minus (0, 4k - 2))
+  (sumTo (2 * k) (fun u => sumTo (2 * k) (fun v =>
+      d (if u = 0 then 0 else 2 * k - 1 + u) (if v = 0 then 0 else 2 * k - 1 + v))) -
+    2 * d 0 (4 * k - 2)) +
+  -- 2 * bridge edge (2k - 1, 4k - 2)
+  2 * d (2 * k - 1) (4 * k - 2)
+
+/-- Helper: restrict a Zhou bound on `n` vertices to any subset via indicator vector `a`. -/
+theorem zhou_indicator_left (k : Nat) (hk : 2 ≤ k) (d : Nat → Nat → α) (c : α)
+    (hz : ZhouBound (4 * k - 1) d c) :
+    2 * sumTo (2 * k) (fun u => sumTo (2 * k) (fun v => d u v)) ≤
+      natA (2 * k) * natA (2 * k) * c := by
+  let n := 4 * k - 1
+  let a : Nat → α := fun i => if i < 2 * k then 1 else 0
+  have ha : ∀ i, i < n → 0 ≤ a i := fun i _ => by simp only [a]; split <;> grind
+  have h := hz a ha
+  have hsum_a : sumTo n a = natA (2 * k) := by
+    have hsp := sumTo_split (2 * k) (2 * k - 1) a
+    rw [show 2 * k + (2 * k - 1) = n by omega] at hsp
+    rw [hsp]
+    have h1 : sumTo (2 * k) a = natA (2 * k) := by
+      rw [sumTo_congr (g := fun _ => (1 : α)) (fun i hi => by simp [a, hi]), sumTo_const]; grind
+    have h2 : sumTo (2 * k - 1) (fun i => a (2 * k + i)) = 0 := by
+      rw [sumTo_congr (g := fun _ => (0 : α)) (fun i _ => by
+        have : ¬ (2 * k + i < 2 * k) := by omega
+        simp [a, this]), sumTo_const]; grind
+    rw [h1, h2]; grind
+  have hinner : ∀ u, u < 2 * k →
+      sumTo n (fun v => a u * a v * d u v) = sumTo (2 * k) (fun v => d u v) := by
+    intro u hu
+    have hsp := sumTo_split (2 * k) (2 * k - 1) (fun v => a u * a v * d u v)
+    rw [show 2 * k + (2 * k - 1) = n by omega] at hsp
+    rw [hsp]
+    have h1 : sumTo (2 * k) (fun v => a u * a v * d u v) = sumTo (2 * k) (fun v => d u v) :=
+      sumTo_congr (fun v hv => by simp [a, hu, hv]; grind)
+    have h2 : sumTo (2 * k - 1) (fun i => a u * a (2 * k + i) * d u (2 * k + i)) = 0 := by
+      rw [sumTo_congr (g := fun _ => (0 : α)) (fun i _ => by
+        have : ¬ (2 * k + i < 2 * k) := by omega
+        simp [a, this]; grind), sumTo_const]; grind
+    rw [h1, h2]; grind
+  have hdouble : sumTo n (fun u => sumTo n (fun v => a u * a v * d u v)) =
+      sumTo (2 * k) (fun u => sumTo (2 * k) (fun v => d u v)) := by
+    have hsp := sumTo_split (2 * k) (2 * k - 1) (fun u => sumTo n (fun v => a u * a v * d u v))
+    rw [show 2 * k + (2 * k - 1) = n by omega] at hsp
+    rw [hsp]
+    have h1 : sumTo (2 * k) (fun u => sumTo n (fun v => a u * a v * d u v)) =
+        sumTo (2 * k) (fun u => sumTo (2 * k) (fun v => d u v)) :=
+      sumTo_congr hinner
+    have h2 : sumTo (2 * k - 1) (fun i => sumTo n (fun v => a (2 * k + i) * a v * d (2 * k + i) v)) = 0 := by
+      rw [sumTo_congr (g := fun _ => (0 : α)) (fun i _ => by
+        have hnot : ¬ (2 * k + i < 2 * k) := by omega
+        rw [sumTo_congr (g := fun _ => (0 : α)) (fun v _ => by simp [a, hnot]; grind), sumTo_const]; grind),
+        sumTo_const]; grind
+    rw [h1, h2]; grind
+  rw [hsum_a, hdouble] at h
+  exact h
+
+theorem zhou_indicator_right (k : Nat) (hk : 2 ≤ k) (d : Nat → Nat → α) (c : α)
+    (hz : ZhouBound (4 * k - 1) d c) :
+    2 * sumTo (2 * k) (fun u => sumTo (2 * k) (fun v =>
+        d (if u = 0 then 0 else 2 * k - 1 + u) (if v = 0 then 0 else 2 * k - 1 + v))) ≤
+      natA (2 * k) * natA (2 * k) * c := by
+  let n := 4 * k - 1
+  let a : Nat → α := fun i => if i = 0 ∨ 2 * k ≤ i then 1 else 0
+  have ha : ∀ i, i < n → 0 ≤ a i := fun i _ => by simp only [a]; split <;> grind
+  have h := hz a ha
+  -- Helper: sumTo n (fun i => a i * f i) = f 0 + sumTo (2k - 1) (fun j => f (2k + j))
+  have hpick : ∀ (f : Nat → α),
+      sumTo n (fun i => a i * f i) =
+        sumTo (2 * k) (fun u => f (if u = 0 then 0 else 2 * k - 1 + u)) := by
+    intro f
+    have hsp1 := sumTo_split 1 (4 * k - 2) (fun i => a i * f i)
+    rw [show 1 + (4 * k - 2) = n by omega] at hsp1
+    rw [hsp1]
+    have h0 : sumTo 1 (fun i => a i * f i) = f 0 := by
+      simp only [sumTo_succ, sumTo_zero, a]; grind
+    have hsp2 := sumTo_split (2 * k - 1) (2 * k - 1) (fun i => a (1 + i) * f (1 + i))
+    rw [show (2 * k - 1) + (2 * k - 1) = 4 * k - 2 by omega] at hsp2
+    rw [h0, hsp2]
+    have hmid : sumTo (2 * k - 1) (fun i => a (1 + i) * f (1 + i)) = 0 := by
+      rw [sumTo_congr (g := fun _ => (0 : α)) (fun i hi => by
+        have hnot : ¬ (1 + i = 0 ∨ 2 * k ≤ 1 + i) := by omega
+        simp [a, hnot]; grind), sumTo_const]; grind
+    have htail : sumTo (2 * k - 1) (fun i => a (1 + ((2 * k - 1) + i)) * f (1 + ((2 * k - 1) + i))) =
+        sumTo (2 * k - 1) (fun i => f (2 * k + i)) :=
+      sumTo_congr (fun i _ => by
+        have hge : 1 + (2 * k - 1 + i) = 2 * k + i := by omega
+        rw [hge]
+        have hy : 2 * k + i = 0 ∨ 2 * k ≤ 2 * k + i := Or.inr (by omega)
+        simp [a, hy]; grind)
+    rw [hmid, htail]
+    have hrhs := sumTo_split 1 (2 * k - 1) (fun u => f (if u = 0 then 0 else 2 * k - 1 + u))
+    rw [show 1 + (2 * k - 1) = 2 * k by omega] at hrhs
+    rw [hrhs]
+    have hr0 : sumTo 1 (fun u => f (if u = 0 then 0 else 2 * k - 1 + u)) = f 0 := by
+      simp only [sumTo_succ, sumTo_zero]; grind
+    have hrt : sumTo (2 * k - 1) (fun i => f (if 1 + i = 0 then 0 else 2 * k - 1 + (1 + i))) =
+        sumTo (2 * k - 1) (fun i => f (2 * k + i)) :=
+      sumTo_congr (fun i _ => by
+        have hne : 1 + i ≠ 0 := by omega
+        have heq : 2 * k - 1 + (1 + i) = 2 * k + i := by omega
+        simp [hne, heq])
+    rw [hr0, hrt]; grind
+  have hsum_a : sumTo n a = natA (2 * k) := by
+    have h1 := hpick (fun _ => (1 : α))
+    have hl : sumTo n a = sumTo n (fun i => a i * 1) := sumTo_congr (fun i _ => by grind)
+    rw [hl, h1, sumTo_const]; grind
+  have hdouble : sumTo n (fun u => sumTo n (fun v => a u * a v * d u v)) =
+      sumTo (2 * k) (fun u => sumTo (2 * k) (fun v =>
+        d (if u = 0 then 0 else 2 * k - 1 + u) (if v = 0 then 0 else 2 * k - 1 + v))) := by
+    have h1 : sumTo n (fun u => sumTo n (fun v => a u * a v * d u v)) =
+        sumTo n (fun u => a u * sumTo n (fun v => a v * d u v)) :=
+      sumTo_congr (fun u _ => by
+        rw [← sumTo_mul_left]
+        exact sumTo_congr (fun v _ => by grind))
+    rw [h1, hpick (fun u => sumTo n (fun v => a v * d u v))]
+    exact sumTo_congr (fun u _ => hpick (fun v => d (if u = 0 then 0 else 2 * k - 1 + u) v))
+  rw [hsum_a, hdouble] at h
+  exact h
+
+/--
+**Theorem 2.6 (Infinite Family 3: Bridge-Glued K_{2k}^- Spindles, ∀ k ≥ 2).**
+For every `k ≥ 2` and every pseudometric `d` on `4k - 1` vertices obeying Zhou's
+bound `c`, the sum of distances over all `4k^2 - 2k - 1` edges of the `k`-spindle
+is at most `2 k^2 · c = MaxCut(Spindle_k) · c` (doubled form: `≤ 4 k^2 · c`).
+Specializes to the Moser spindle at `k = 2` (`8 · c`).
+-/
+theorem bridge_spindle_bound (k : Nat) (hk : 2 ≤ k) (d : Nat → Nat → α) (c : α)
+    (hd : IsPseudometric (4 * k - 1) d) (hz : ZhouBound (4 * k - 1) d c) :
+    spindleDoubleEdgeSum k d ≤ 2 * natA (2 * k * k) * c := by
+  have hL := zhou_indicator_left k hk d c hz
+  have hR := zhou_indicator_right k hk d c hz
+  have htri := hd.tri (2 * k - 1) 0 (4 * k - 2) (by omega) (by omega) (by omega)
+  have hsym := hd.symm (2 * k - 1) 0 (by omega) (by omega)
+  rw [hsym] at htri
+  have hsum := add_le_add_ring hL hR
+  have h2tri : 4 * d (2 * k - 1) (4 * k - 2) ≤ 4 * (d 0 (2 * k - 1) + d 0 (4 * k - 2)) :=
+    OrderedRing.mul_le_mul_of_nonneg_left htri (by grind : (0 : α) ≤ 4)
+  have htot := add_le_add_ring hsum h2tri
+  -- 2 * spindleDoubleEdgeSum k d ≤ 2 * (natA (2k))^2 * c = 2 * (2 * natA (2*k*k) * c)
+  have h2k_sq : (natA (2 * k) : α) * natA (2 * k) = 2 * natA (2 * k * k) := by
+    have h1 : (2 * k) * (2 * k) = 2 * (2 * k * k) := by grind
+    rw [← natA_mul, h1, natA_mul, natA_two]
+  have hgoal2 : 2 * spindleDoubleEdgeSum k d ≤ 2 * (2 * natA (2 * k * k) * c) := by
+    simp only [spindleDoubleEdgeSum]
+    have htot' : 2 * sumTo (2 * k) (fun u => sumTo (2 * k) (fun v => d u v)) +
+        2 * sumTo (2 * k) (fun u => sumTo (2 * k) (fun v =>
+          d (if u = 0 then 0 else 2 * k - 1 + u) (if v = 0 then 0 else 2 * k - 1 + v))) +
+        4 * d (2 * k - 1) (4 * k - 2) ≤
+        2 * (2 * natA (2 * k * k) * c) + 4 * (d 0 (2 * k - 1) + d 0 (4 * k - 2)) := by
+      rw [h2k_sq] at htot
+      grind
+    grind
+  exact le_of_mul_le_mul_pos_left (by grind : (0 : α) < 2) hgoal2
+
+end BridgeSpindles
+
 -- Axiom audit checks (verified during `lake build`):
 #print axioms mobius_ladder_bound
 #print axioms odd_prism_bound
 #print axioms moser_spindle_bound
 #print axioms circulant_c9_12_bound
 #print axioms circulant_c8_12_bound
+#print axioms bridge_spindle_bound
 
 end MathFrontier.InfiniteGraphTensors

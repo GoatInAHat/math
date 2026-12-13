@@ -15,4 +15,3 @@ The current catalogue contains **3 manuscripts organized into 3 result families*
 - The [Lean library](lean/README.md) and [formalization catalogue](lean/formalization.yaml) document every formalized module, theorem declaration, and axiom audit.
 - Auxiliary exact rational/integer verifiers live in [`experiments/`](experiments/).
 - Chronological releases, revisions, and scope notes are recorded in [`history.md`](history.md).
-- Our live open-problem map and unifying research agenda live in [`TRAJECTORY.md`](TRAJECTORY.md).

@@ -4,6 +4,12 @@ For any withdrawn or superseded results, their README files explain the gap and 
 
 ## December 13, 2026
 
+**Wave 3 Unification & North-Star Challenge Release**
+
+- *Polarized Quadratic Routing Collapse & Stronger Icosahedron Bound* ([family 003](CONTENTS.md#family-003)): Proved the general degree-2 master theorem (`MathFrontier.QuadraticRouting`: `polarization`, `quadratic_routing_collapse`, `zhou_collapse`) in Lean 4.35.0 and sharpened the global icosahedron bound to **$81/4 \le U_{\mathrm{CAT}}(\mathrm{Icosa}) < 1023/50 = 20.46$** via an exact 36-term, 2,211-monomial integer certificate across 120 automorphisms (`experiments/icosahedron/verify_2046.py`), removing 71% of the previous gap to $20.25$.
+- *Discrete Hodge–Helmholtz Split & Causal Collapse* ([family 001](CONTENTS.md#family-001)): Added `MathFrontier.CausalCollapse` (14 Lean 4.35.0 theorems: complete `iff` converse to Randers zero-circulation, discrete Green's identity & orthogonal Coulomb split, and certified composition of repair distortion $\varepsilon$ with metric-cover radius $r_0 + \rho$).
+- *North-Star Challenge Specifications* ([`lean/Challenges/IntrinsicInferenceGeometry.lean`](lean/Challenges/IntrinsicInferenceGeometry.lean)): Formalized five un-cheatable Lean 4.35.0 `Prop` targets for intrinsic inference geometry and automated definition discovery (4 base structural theorems proved; `Statement_MetricCompressibilityCollapse` open).
+
 **Repository Reorganization & Unifying Collapse**
 
 - Reformatted the repository to match `openai/math` (`CONTENTS.md`, lowercase `history.md`, `preprints/` with compiled `paper.pdf` + `build/main.tex` + BibTeX `README.md`, `lean/formalization.yaml`, and `lean/docs/`).

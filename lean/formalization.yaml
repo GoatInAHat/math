@@ -54,10 +54,24 @@ families:
     preprint: "preprints/Quadratic-Ptolemy-certificates-and-CAT0-separation-for-the-icosahedron-December-13-2026/paper.pdf"
     doc: "lean/docs/003.md"
     modules:
+      - MathFrontier.QuadraticRouting
       - MathFrontier.IcosahedronCAT0
       - MathFrontier.OddCyclePtolemy
     theorems:
+      - Quadratic.polarization
+      - Quadratic.quadratic_routing_collapse
+      - Quadratic.zhou_collapse
       - Icosa.bound
       - Icosa.icosahedron
       - Icosa.upper
       - Seven.upper
+
+challenges:
+  - file: "lean/Challenges/IntrinsicInferenceGeometry.lean"
+    open_statements:
+      - Challenges.IntrinsicInferenceGeometry.Statement_MetricCompressibilityCollapse
+    proved_statements:
+      - Challenges.IntrinsicInferenceGeometry.proof_IntrinsicInvariance
+      - Challenges.IntrinsicInferenceGeometry.proof_CurvatureAndCurlObstruction
+      - Challenges.IntrinsicInferenceGeometry.proof_BackreactionAndCausalFocusing
+      - Challenges.IntrinsicInferenceGeometry.proof_BilevelMDLDefinitionIdentifiability

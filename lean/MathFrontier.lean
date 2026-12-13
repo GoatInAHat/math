@@ -2,5 +2,6 @@ import MathFrontier.DirectedMetricRepair
 import MathFrontier.MetricRoutingDuality
 import MathFrontier.CausalCollapse
 import MathFrontier.InfiniteGraphTensors
+import MathFrontier.QuadraticRouting
 import MathFrontier.OddCyclePtolemy
 import MathFrontier.IcosahedronCAT0
